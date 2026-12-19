@@ -31,7 +31,12 @@ class GameVpnService : VpnService() {
             .addAddress("10.8.0.2", 32).addRoute("0.0.0.0", 0)
             .addAddress("fd00::2", 128).addRoute("::", 0)
             .setBlocking(true)
-        allowed.forEach { try { b.addDisallowedApplication(it) } catch (_: Exception) {} }
+        val extras = listOf(
+    "com.google.android.gms", "com.android.vending", "com.google.android.gsf",
+    "com.google.android.play.games", "com.android.providers.downloads",
+    "com.google.android.webview", "com.android.chrome"
+)
+(allowed + extras).distinct().forEach { try { b.addDisallowedApplication(it) } catch (_: Exception) {} }
         tun = b.establish()
         running = true
         val fd = tun ?: return
